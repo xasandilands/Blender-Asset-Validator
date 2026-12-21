@@ -1,0 +1,38 @@
+# Build directories
+build/
+bin/
+out/
+cmake-build-*/
+
+# Compiled binaries and libraries
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+
+# Compiled C/C++ object files (excluding test 3D models)
+*.o
+# *.obj  <-- Leave commented out so your tests/*.obj 3D models get tracked!
+
+# CMake artifacts
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# IDE / Editor folders
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# OS generated files
+.DS_Store
+Thumbs.db
