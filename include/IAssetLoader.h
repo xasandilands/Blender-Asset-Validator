@@ -3,10 +3,10 @@
 #include <string>
 #include "SceneData.h"
 
-//loads obj/fbx file from scene data
+//Interface for asset loader
 class IAssetLoader
 {
     public:
         virtual ~IAssetLoader() = default;
-        virtual SceneData load (const std::string& filepath) = 0;
+        virtual SceneData load (const std::string& filePath) = 0;
 };
