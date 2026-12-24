@@ -19,7 +19,7 @@ SceneData FbxLoader::load(const std::string& filePath)
     //looping thought file nodes
     for(std::size_t i = 0; i < fbxScene->nodes.count; i++)
     {
-        //set current node
+        //set current node to data at i
         ufbx_node* node = fbxScene->nodes.data[i];
         
         //check if current node is a bone
@@ -34,18 +34,21 @@ SceneData FbxLoader::load(const std::string& filePath)
             continue;
         }
 
-        //assign variables to mesh
+        //assign variables to mesh, give mesh default name if no name is given
         MeshData mesh;
-        mesh.name = node->name.data;
+       
+        mesh.name = (node->name.data && node->name.length > 0) ? node->name.data : "UnnamedMesh";
         mesh.vertexCount = node->mesh->num_vertices;
         mesh.uvCount = node->mesh->vertex_uv.exists ? node->mesh->vertex_uv.values.count : 0;
         mesh.normalCount = node->mesh->vertex_normal.exists ? node->mesh->vertex_normal.values.count : 0;
         mesh.faceCount = node->mesh->num_faces;
         mesh.nonTriangular = node->mesh->num_triangles != node->mesh->num_faces;
+        //convert double scale values to floats
         mesh.scale.x = static_cast<float>(node->local_transform.scale.x);
         mesh.scale.y = static_cast<float>(node->local_transform.scale.y);
         mesh.scale.z = static_cast<float>(node->local_transform.scale.z);
 
+        //push completed mesh with assigned variables
         scene.meshes.push_back(mesh);
     }
     //free fbx scene before returning 
