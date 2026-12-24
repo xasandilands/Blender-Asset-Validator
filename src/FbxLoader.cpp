@@ -16,13 +16,12 @@ SceneData FbxLoader::load(const std::string& filePath)
     SceneData scene;
     scene.sourcePath = filePath;
 
-    //looping thought file nodes
+    //looping though file nodes
     for(std::size_t i = 0; i < fbxScene->nodes.count; i++)
     {
-        //set current node to data at i
         ufbx_node* node = fbxScene->nodes.data[i];
         
-        //check if current node is a bone
+        //check if current node is a bone, do before skipping non mesh nodes so bones arent skipped
         if(node->bone != nullptr)
         {
             scene.boneCount++;
@@ -48,7 +47,6 @@ SceneData FbxLoader::load(const std::string& filePath)
         mesh.scale.y = static_cast<float>(node->local_transform.scale.y);
         mesh.scale.z = static_cast<float>(node->local_transform.scale.z);
 
-        //push completed mesh with assigned variables
         scene.meshes.push_back(mesh);
     }
     //free fbx scene before returning 
