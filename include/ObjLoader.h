@@ -1,8 +1,8 @@
 #pragma once
 
-#include <string>
 #include "SceneData.h"
 #include "IAssetLoader.h"
+#include <string>
 
 class ObjLoader : public IAssetLoader
 {

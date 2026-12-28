@@ -1,7 +1,7 @@
-#include <string>
 #include "FbxLoader.h"
 #include "ufbx.h"
 #include <stdexcept>
+#include <string>
 
 SceneData FbxLoader::load(const std::string& filePath)
 {

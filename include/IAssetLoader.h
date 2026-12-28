@@ -1,7 +1,7 @@
 #pragma once
 
-#include <string>
 #include "SceneData.h"
+#include <string>
 
 //Interface for asset loader
 class IAssetLoader

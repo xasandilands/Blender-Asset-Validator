@@ -1,9 +1,9 @@
 #pragma once
 
+#include "SceneData.h"
 #include <string>
 #include <cstddef>
 #include <vector>
-#include "SceneData.h"
 
 //enum instead of passing raw strings, keeps names scoped so wont clash w/ anything else
 //in project
