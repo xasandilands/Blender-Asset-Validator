@@ -16,8 +16,8 @@ bool runBlenderExport(const std::string& blendPath,
                       const std::string& outPath,
                       const std::string& scriptPath)
 {
-    std::string cmd = "blender --background \"" + blendPath + "\" --python \"" + scriptPath
-    + "\" -- \"" + outPath + "\"";
+    std::string cmd = "blender --background \"" + blendPath + "\" --python-exit-code 1 --python \"" 
+    + scriptPath + "\" -- \"" + outPath + "\"";
 
     int exitCode = std::system(cmd.c_str());
     return exitCode == 0;
