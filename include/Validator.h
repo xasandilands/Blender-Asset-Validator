@@ -17,7 +17,7 @@ enum class Severity
 //each problem found becomes a validation issue
 struct ValidationIssue
 {
-    Severity serverity;
+    Severity severity;
     std::string meshName;
     std::string message;
 };
@@ -29,7 +29,7 @@ struct ValidationConfig
     std::size_t maxFaces = 10000;
     std::size_t maxBones = 1000;
     bool checkCharacter = false;
-    bool Triangulated = true;
+    bool checkTriangulated = true;
     bool checkScale = true;
 };
 

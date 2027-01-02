@@ -118,12 +118,12 @@ int main(int argc, char* argv[])
         for(const ValidationIssue& issue : issues)
         {
             std::string label;
-            if(issue.serverity == Severity::Error)
+            if(issue.severity == Severity::Error)
             {
                 label = "[ERROR]";
                 hasErrors = true;
             }
-            else if (issue.serverity == Severity::Warning)
+            else if (issue.severity == Severity::Warning)
             {
                 label = "[WARNING]";
             }

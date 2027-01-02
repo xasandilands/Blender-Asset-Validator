@@ -58,7 +58,7 @@ std::vector<ValidationIssue> Validator::validate(const SceneData& scene, const V
             issues.push_back({Severity::Error, mesh.name, "No normals found"});
         }
         //checks if faces are triangulated
-        if(config.Triangulated && mesh.nonTriangular)
+        if(config.checkTriangulated && mesh.nonTriangular)
         {
             issues.push_back({Severity::Warning, mesh.name, "Non-triangulated faces"});
         }
